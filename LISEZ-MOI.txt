@@ -1,0 +1,301 @@
+﻿ÉCOLE DES IA
+
+Des persos (d'une centaine à plus de mille, selon ton PC) naissent à Incarnam au niveau 1, comme de vrais nouveaux joueurs,
+et se débrouillent. Personne ne leur dit quoi faire : ils essaient, se racontent ce qu'ils trouvent et apprennent.
+Tout se passe en simulation sur ton PC, sans ouvrir le jeu. Un tableau de bord montre ce qu'ils font.
+
+
+INSTALLER
+1. Dézippe (clic droit, Extraire tout).
+2. Mets le dossier ecole-des-ia dans le dossier du jeu, juste à côté du dossier ia-joueur
+   (là où il y a aussi JOUER.bat).
+3. Double-clique sur ECOLE-DES-IA.bat.
+Si Windows affiche « Windows a protégé votre ordinateur » : Informations complémentaires, puis Exécuter quand même.
+
+Il faut Node.js 18 ou plus (ton IA joueuse s'en sert déjà). Pas besoin de lancer le jeu ni ses serveurs.
+
+
+LA VERSION 5.7 : UN SCORE PAR NOMBRE DE JOUEURS
+- Solo, 2, 3, 4, 5, 6, 7 et 8 joueurs ont chacun leur score. Ils ne se comparent plus entre eux.
+- La page montre les huit scores du donjon ou du rush choisi. Clique sur un score pour revoir la mission.
+- Une nouvelle mission doit battre ton score avec le même nombre de joueurs. Sinon elle n'est pas gardée.
+
+
+LA VERSION 5.6 : PLUSIEURS ESSAIS
+- La vraie mission se joue jusqu'à 32 fois (16 pour un rush de 48 ou 72 h), et seul le meilleur essai est gardé et filmé.
+- Le bilan dit combien d'essais il y a eu, et ce que l'équipe fait en moyenne.
+- S'ils ne battent pas ta meilleure, ils cherchent plus longtemps (dix minutes de plus au maximum) avec des idées plus folles :
+  équipes jamais vues, mélanges, tous de la même classe, autre façon de choisir leurs combats et de se reposer.
+- S'ils ne progressent plus du tout pendant quatre recherches de suite, ils arrêtent avant : ça ne tourne jamais sans fin.
+- Trop long ? « Rappeler l'équipe » arrête tout.
+
+
+LA VERSION 5.5 : SEULEMENT LES MEILLEURES MISSIONS
+- Une mission qui ne bat pas ta meilleure n'est plus gardée ni montrée : la page te le dit et te remet ta meilleure.
+- On compare le même donjon, ou un rush de la même durée. Si tu choisis le nombre de joueurs, on compare à ce nombre-là.
+- Tes missions déjà faites restent.
+
+
+LA VERSION 5.4 : LE RUSH DE NIVEAU
+- Missions : une nouvelle carte, « Rush niveau ». Tu donnes un temps de jeu (1 h à 72 h), l'équipe monte le plus haut possible.
+- Elle part d'Incarnam, niveau 1, les mains vides. Un combat fini après l'heure ne compte pas.
+- Comme les autres missions : filmée, et l'école n'en apprend rien.
+
+
+LA VERSION 5.3 : UN DONJON FERMÉ N'ATTIRE PLUS
+- Ils gardaient le souvenir de la porte et attendaient devant. Tant qu'un donjon est fermé, ce souvenir ne vaut plus rien
+  pour eux. Il n'est pas effacé : il revient si tu rouvres le donjon.
+
+
+LA VERSION 5.2 : RIEN NE PÈSE, POUR L'INSTANT
+- Leurs sacs débordaient avec le butin x3, et ils restaient bloqués, souvent au zaap d'Astrub. Dans l'école, tous les objets
+  pèsent maintenant 0 pod. Le vrai jeu ne change pas.
+- Pour remettre le vrai poids : dans ecole/poids.js, mets SANS_POIDS = false.
+
+
+LA VERSION 5.1 : OUVRIR OU FERMER UN DONJON
+- Dans les Réglages, « Les donjons ouverts » : décoche un donjon, et plus personne n'y entre à partir de la génération
+  suivante. Recoche-le pour le rouvrir.
+- Rien n'est effacé : ils gardent ce qu'ils ont appris, les records et les victoires. Une mission peut toujours y aller.
+
+
+LA VERSION 5 : XP, ÉQUIPEMENT ET QUÊTES
+- Missions : l'équipe part maintenant d'Incarnam, au niveau 1, comme un vrai début. Le donjon d'Incarnam est dans la liste.
+  L'école, elle, garde la zone que tu as choisie.
+- Film des missions : après chaque combat gagné, on voit l'XP, les niveaux et le butin de chacun.
+- Sous le film : l'équipe avant chaque combat, avec son niveau et les vraies icônes de tout ce qu'elle porte.
+- Bilan de la mission : l'équipement de la fin, objet par objet, avec ce qu'il donne.
+- « Télécharger la vidéo » : le film devient un fichier MP4, avec la vitesse et les combats choisis. Tout se fait sur ton PC.
+- Quêtes : sur la fiche de chaque perso, et un tableau dans la page Statistiques (à partir de la prochaine génération).
+- Rien ne change pour les IA : on montre seulement plus de choses. Les missions déjà filmées n'ont pas ces détails.
+
+
+LA VERSION 4.9 : LES MISSIONS EN IMAGES
+- Le tableau de bord est rangé en onglets. Les missions ont le leur.
+- Chaque nouvelle mission est filmée : on la revoit au ralenti, avec les vraies maps, les monstres, les sorts, les coiffes et
+  les capes. Les missions d'avant n'ont pas de film. Filmer ne change rien au résultat.
+- Les images viennent de ton jeu (tableau/images, environ 85 Mo). Garde-les pour toi.
+
+
+LA VERSION 4.8 : LES MISSIONS
+- Dans le tableau de bord, panneau « Mission » : choisis un donjon et un nombre de joueurs, puis « Lancer la mission ».
+- L'équipe répète avec plusieurs compositions, garde la plus rapide, la vérifie sur 16 parties neuves, puis y va pour de vrai.
+- Ça prend une à quatre minutes. L'école continue à côté, et une mission ne lui apprend rien.
+- Les combats, les chemins, les plans et l'équipement viennent de ce que l'école a appris. L'organisation (rester ensemble,
+  trouver les clefs, choisir où s'entraîner, quand entrer) est écrite dans vie/mission.js.
+- Rien n'est effacé, et l'examen de contrôle continue.
+
+
+LA VERSION 4.7 : LE BUTIN X3
+- Chaque objet a trois fois plus de chances de tomber (100 % au plus). L'XP et les kamas des combats ne changent pas.
+- Certains objets demandent toujours assez de prospection dans l'équipe : seul, on ne les a jamais, même en x3.
+- Ton vrai jeu garde son propre réglage (game.config.properties). S'il n'est pas en x3 lui aussi, les objets y tomberont moins.
+- Rien n'est effacé, et l'examen de contrôle continue.
+
+
+LA VERSION 4.6 : AMAKNA, JUSQU'AUX GELÉES
+- Les persos peuvent aller plus loin qu'Astrub : le Village, le port de Madrestam, la campagne, la Millifutaie, les Bworks,
+  les Gobelins, le marécage, le cimetière, les Scarafeuilles, le rivage, et tout au bout la Péninsule des Gelées.
+- 631 cartes et 77 monstres de plus, lus dans ton jeu : mêmes monstres, mêmes PNJ, mêmes passages.
+- Ils naissent toujours à Astrub, au niveau 1. Personne ne leur dit d'aller en Amakna : à eux de voir si ça vaut le coup.
+- Les donjons d'Amakna sont encore fermés, et la Forêt Maléfique aussi. Ce sera pour une prochaine étape.
+- Amakna s'ouvre tout seul à la première génération qui commence. Pour le refermer : Réglages, « Incarnam fermé ».
+- Réglages, « Se concentrer sur un donjon » : ce donjon passe à 10, les autres à 2.
+- Rien n'est effacé : cerveaux, savoir, records et statistiques restent. Seul l'examen de contrôle repart à zéro, parce qu'il
+  contient maintenant des combats d'Amakna : sa note ne se compare pas à celle d'avant.
+- Le premier lancement est un peu plus long (moins de 2 minutes) : il relit les fichiers du jeu.
+
+
+LA VERSION 4.5 : ILS NAISSENT À ASTRUB
+- Incarnam est fermé, donc il n'y a plus de Milimilou non plus. Les persos naissent au zaap d'Astrub, au niveau 1, sans
+  rien dans le sac. Une défaite les ramène là.
+- Pour rouvrir Incarnam : Réglages, « Tout ouvert ». Pour le refermer : « Incarnam fermé ». Ça compte à la génération suivante.
+- Un perso qui perd dans un donjon le retient : il n'y retourne qu'une fois plus fort, avec au moins un niveau de plus, à
+  plusieurs, ou avec un meilleur équipement. Perdu au niveau 15, il peut donc retenter dès le niveau 16.
+- S'il est passé près (au moins la moitié des salles), il a droit à une revanche tout de suite, une seule tant qu'il n'est
+  pas plus fort. Son équipement est jugé d'après ce que sa classe a appris, pas seulement d'après le niveau des objets.
+- Le haut de la page et le chemin du donjon repartent à zéro à chaque génération. Le tableau « Toutes les générations » garde
+  les résultats de chacune : niveau, points, combats gagnés et chaque donjon. La génération en cours y est en direct.
+  Dans « Les vainqueurs », tu choisis aussi : cette génération, ou depuis toujours.
+- Ils gardent tout ce qu'ils ont appris. Les niveaux et les points ne se comparent pas avec ceux d'avant : les courbes
+  repartent à part.
+- Les règles du jeu n'ont pas changé.
+
+
+LA VERSION 4.4 : LES STATISTIQUES
+- Une nouvelle page, avec le bouton Statistiques en haut du tableau de bord. Elle se remplit à la fin de chaque journée,
+  et montre la dernière journée, ou les 5 ou 10 dernières ensemble.
+- La route d'un perso : où il est allé, à quel niveau, combien de temps, combien d'XP et contre quels monstres. Au choix :
+  les plus hauts niveaux, le record, ou le meilleur de chaque classe.
+- Où XP à quel niveau : là où ils vont, et là où l'XP monte le plus vite.
+- Les zones, les monstres (battus, et ceux qui les font perdre), les trajets les plus pris, ce que les meilleurs font de
+  différent, la vitesse de montée, seul ou à plusieurs, et chaque classe.
+- C'est pour toi seulement : les persos n'en voient rien, et leur façon d'apprendre ne change pas.
+- Un peu plus rapide : les trajets et le contenu du sac ne sont plus recalculés pour rien, et les plus gros petits mondes
+  partent en premier pour que les cœurs attendent moins. Ni le jeu ni les cerveaux n'ont changé : mêmes vies, au chiffre près.
+- Ta sauvegarde est reprise telle quelle. Les routes et l'XP par zone d'avant la 4.4 n'étaient pas notées : ça part de maintenant.
+
+
+LA VERSION 4.3 : L'ÉQUIPEMENT, ET CHAQUE CLASSE POUR ELLE-MÊME
+Leur équipement
+- Avant, ils regardaient surtout le niveau d'un objet et portaient un mélange de pièces qui ne les aidait presque pas.
+- Maintenant, ils rejouent leurs combats serrés avec et sans un objet ou une panoplie : mêmes monstres, même hasard.
+  Ce qui les aide est retenu, classe par classe, et tout le monde en profite.
+- Chacun lit ses bonus comme un joueur et cherche sa meilleure tenue avec ce qu'il a : panoplies complètes, valeurs
+  de chaque exemplaire et conditions comptent. Il tient aussi compte de ce qu'il a appris pour acheter, vendre et
+  choisir quels monstres peuvent lui laisser une pièce qui lui manque.
+- Personne ne leur dit quoi porter : tout part de zéro et vient de leurs combats.
+- Dans le tableau de bord, « Leur équipement » montre ce qui aide le plus chaque classe, avec les preuves.
+
+Le combat, classe par classe
+- Chaque classe a maintenant sa petite partie à elle dans le cerveau de combat, en plus de la partie commune. Au départ
+  elle est vide : ils jouent exactement comme avant, puis chaque classe apprend ce qui lui va.
+
+Les classes qui jouent
+- Dans les Réglages, tu coches les classes qui jouent : une seule, quelques-unes ou toutes, puis Valider ce choix.
+  Ça compte à la génération suivante. Une classe décochée garde ses plans, ses records et ses parties du cerveau.
+  Ce qui est commun continue d'apprendre avec celles qui jouent. En combat, elles rejouent aussi quelques vieux combats
+  des autres pour ne pas les oublier. Si tu ne joues qu'une classe très longtemps, les autres peuvent perdre un peu.
+- Quand tu changes les classes, les courbes sont coupées par un trait : les niveaux d'avant et d'après ne se comparent
+  pas. L'examen contre ton IA mélange toujours les 12 classes.
+
+Ta sauvegarde
+- Ta sauvegarde d'avant est reprise telle quelle. Seul ce savoir sur l'équipement commence à zéro ; il se remplit
+  dès l'ouverture avec les combats qu'ils ont déjà vécus.
+
+
+LA VERSION 4.2 : CHAQUE CLASSE TROUVE SA VOIE
+- Chaque perso écoute surtout ce que racontent ceux de sa classe, et son cerveau sait quelle classe il est.
+- Une classe est notée sur tous les donjons, selon les points de chaque boss, et sur son niveau. Avant, seul Milimilou
+  comptait vraiment : une classe forte ailleurs recevait moins de persos.
+  Et avec moins de 300 persos environ, les meilleures classes n'étaient presque jamais choisies : c'est réparé.
+- Si une classe rate souvent un donjon, elle y va moins et passe à autre chose. Un perso sur cinq réessaie toujours,
+  et un perso devenu plus fort que ceux qui ont raté y retourne aussi. Personne ne leur dit où aller.
+- Retours à Incarnam : un perso qui perd se réveille à son point de sauvegarde, comme dans le jeu. Maintenant il sait où il
+  est, et ce que rapporte de le changer, même des heures plus tard. Il choisit toujours lui-même.
+- Dans le tableau de bord : pour chaque classe, où elle réussit le mieux, donjon par donjon.
+- Ta sauvegarde est reprise : cerveaux, records, plans, courbes. Au début ils font les mêmes choix qu'avant,
+  puis chaque classe prend ses habitudes. Une copie est faite avant.
+
+
+LA VERSION 4.1.2 : UNE BARRE DE PROGRESSION
+- En haut du tableau de bord, une barre montre où en est la génération en cours, de 0 à 100 % : d'abord ils jouent leur
+  vie, puis ils apprennent, puis ils vérifient leurs progrès. À la génération suivante, elle repart à 0.
+  Rien d'autre ne change, et ta sauvegarde est reprise telle quelle.
+
+
+LA VERSION 4.1.1 : DES VIES PLUS LONGUES
+- Durée d'une vie, dans les Réglages : 48 h et 72 h de jeu en plus. Ils ont le temps d'aller plus loin, mais une
+  génération prend plus longtemps. Rien n'est effacé, et ta durée actuelle ne change pas toute seule.
+
+
+LA VERSION 4.1 : UN PLAN POUR LES STATS ET LES SORTS
+- Avant, chacun montait un peu tout. Maintenant, chaque perso naît avec un plan et le suit toute sa vie :
+  comment partager ses points de caractéristiques, et dans quel ordre monter ses sorts.
+- Personne ne leur dit quel plan est bon. Les premiers sont tirés au hasard. Les plans qui vont le plus loin sont
+  redonnés à plus de persos de la même classe, mélangés entre eux et un peu modifiés ; les mauvais disparaissent.
+- Pour aller plus vite, ils rejouent aussi leurs combats en se demandant : « et si j'avais monté autre chose ? »
+- Dans le tableau de bord : les meilleurs plans de chaque classe, le plan de chaque perso dans sa fiche, et un
+  curseur pour la part de persos qui essaient un plan tout neuf (15 % au départ).
+- Tu choisis le nombre de persos, ou tu laisses l'école choisir. Elle ne te laisse pas dépasser ce que ton PC tient.
+  Plus de persos, c'est plus d'essais à chaque génération, mais des générations plus longues.
+  Ça compte à la génération suivante. Rien n'est effacé, et ceux qui s'arrêtent gardent leur nom.
+- Ta sauvegarde d'avant est reprise telle quelle : cerveaux, records, vainqueurs, courbes. Seuls les plans commencent à zéro.
+
+
+LA VERSION 4 : ILS SORTENT D'INCARNAM
+- Astrub, les zones collées à Astrub et quatre donjons de plus (Champs, Ensablé, Bouftous, Larves), en version
+  normale. Tout s'ouvre d'un coup, et personne ne leur dit où aller.
+- Chaque boss a son gros lot, plus gros quand le donjon est plus dur : Milimilou, Champs, Bouftous, Ensablé, Larves.
+  Il est payé une fois par vie, avec un bonus si c'est rapide. Quitter Incarnam rapporte un peu, selon le niveau.
+  Un curseur pour chacun dans les Réglages, avec les points écrits dessous. Tes réglages d'avant sont gardés.
+- Une vie dure maintenant 12 heures de jeu au lieu de 6, parce qu'il y a plus de chemin à faire. Si tu avais déjà
+  choisi une autre durée, elle ne change pas.
+- Dans le tableau de bord, tu peux refermer la zone (Incarnam seul) ou la rouvrir. Ça compte à la génération
+  suivante et n'efface rien.
+- Leurs notes à l'examen de contrôle repartent à zéro : l'examen contient maintenant des combats de toutes les zones.
+  Au début, les courbes peuvent baisser : le monde est plus grand et plus dur.
+  Les points baissent aussi un peu avec le temps : la prime pour ce que personne n'avait jamais vu s'épuise.
+- Certains monstres attaquent quand on passe trop près, comme dans le jeu de base : le Chafer Prépubère à Incarnam,
+  le Bandit Manchot à Astrub, et le Souterrain du Château. Tes persos avaient appris sans, ils vont s'y faire.
+
+METTRE À JOUR (en 3 étapes)
+1. Arrête l'école (bouton Arrêter du tableau de bord).
+2. Dézippe le nouveau dossier par-dessus l'ancien et accepte de remplacer les fichiers.
+3. Double-clique sur ECOLE-DES-IA.bat. Il relit les données du jeu si besoin (moins de deux minutes), puis ça repart.
+Ce qu'ils ont appris reste : cerveaux, mémoire, records, vainqueurs, courbes. Avant de toucher à quoi que ce soit,
+l'école range une copie de tes enregistrements dans sauvegardes (dossier avant-mise-a-jour-date).
+
+
+CE QUE TU VOIS
+- Une fenêtre noire : la première fois, elle lit les données du jeu (moins de deux minutes). Ensuite, laisse-la
+  ouverte ; tu peux la réduire.
+- Le tableau de bord s'ouvre dans ton navigateur. Tu peux fermer l'onglet, l'école continue.
+  Pour le revoir : double-clique encore sur ECOLE-DES-IA.bat, il ne lance pas une deuxième école.
+- En haut, à côté du numéro de la génération, une barre dit où ils en sont : au début, au milieu ou à la fin.
+  En pause, elle ne bouge plus.
+
+
+CE QU'ILS VIVENT
+- Une « journée » : chaque perso naît, vit douze heures de jeu (en accéléré, durée réglable), puis tout le monde
+  recommence au niveau 1. Ce qui reste d'une journée à l'autre, c'est ce qu'ils ont appris et ce qu'ils se sont raconté.
+- Tout l'apprentissage se fait sur ton PC. Au premier lancement, leurs cerveaux sont neufs et tirés au hasard :
+  rien n'a été appris d'avance.
+- Le premier jour, ils jouent n'importe comment et peuvent perdre presque tous leurs combats. C'est normal.
+- Après chaque journée, ils rejouent leurs combats de plein de façons, et avec d'autres stats et d'autres sorts,
+  et gardent ce qui marche le mieux.
+- Si un progrès a l'air trop beau, il est mis de côté : le tableau de bord te demande si tu l'acceptes.
+- Deux façons de vivre : les solitaires jouent toujours seuls, les libres peuvent se grouper s'ils veulent.
+  Le curseur du tableau de bord règle la part de chacun.
+- Une partie des persos naît dans les classes qui réussissent le mieux, le reste joue les douze classes.
+  Là aussi, un curseur règle la part.
+- C'est le jeu de base, sans tes modules. Tout le monde naît à Incarnam, ou à Astrub si Incarnam est fermé ; ce qui est plus loin que les zones collées
+  à Astrub est fermé. Ce qui manque est écrit dans le tableau de bord.
+
+
+LES VAINQUEURS
+- Quand un perso bat Milimilou ou un autre boss, l'école garde sa fiche telle qu'elle était à cet instant : classe, niveau, stats,
+  points placés, sorts, équipement et panoplies, temps de jeu, morts avant d'y arriver. En groupe, il y a la fiche
+  de chaque équipier.
+- Dans le tableau de bord, bouton Vainqueurs : du plus rapide au plus lent, à trier par classe et par façon de vivre.
+  Clique sur une ligne pour ouvrir la fiche.
+- Les fiches restent quand la journée finit et que tout le monde recommence au niveau 1.
+- L'école garde, pour chaque donjon, les 100 victoires les plus rapides, les 5 plus rapides de chaque classe chez les
+  solitaires et chez les libres, et la toute première. Les autres sont comptées, mais sans leur fiche.
+- Les victoires d'avant la version 3.1 n'ont pas de fiche : l'école ne la gardait pas encore.
+- C'est pour toi seulement : les persos ne voient jamais ces fiches.
+
+
+RÉGLER LA PUISSANCE
+L'école mesure ton PC et choisit seule. Dans le tableau de bord (en plus du nombre de persos) :
+- Léger : environ un quart du processeur, pour jouer en même temps.
+- Normal : environ la moitié (réglage de départ).
+- À fond : tout sauf un cœur, pour la nuit. Pense à couper la mise en veille du PC.
+Elle laisse passer tes autres programmes d'abord. La carte graphique n'est pas utilisée.
+
+
+ARRÊTER ET REPRENDRE
+- Arrêter : bouton Arrêter du tableau de bord, ou Ctrl+C dans la fenêtre noire
+  (si Windows demande « Terminer le programme de commandes ? », réponds O).
+- Reprendre : double-clique de nouveau, ça repart du dernier enregistrement.
+- Coupure de courant ou plantage : seul ce qui suit le dernier enregistrement est perdu.
+- PC en veille : l'école attend et continue au réveil.
+
+
+RECOMMENCER
+- Recommencer au niveau 1 : tous les comptes renaissent tout de suite au niveau 1 et gardent ce qu'ils ont appris.
+  Les vainqueurs restent aussi. (Ça se fait aussi tout seul à la fin de chaque journée.)
+- Tout effacer : cerveaux neufs, plus aucune découverte ni aucun vainqueur, on repart de la génération 0. Tes réglages restent.
+- Avant chacun des deux, une copie complète est rangée dans le dossier sauvegardes (avant-recommencer-date ou
+  avant-tout-effacer-date). Pour revenir en arrière : arrête l'école, enlève les fichiers ecole-1, ecole-2 et ecole-3
+  du dossier sauvegardes, et mets à leur place ceux de la copie. Si les copies prennent de la place, tu peux les effacer.
+
+
+CE QUE ÇA NE FAIT PAS
+- Ce n'est pas branché au vrai jeu : ni à ses serveurs, ni à tes personnages. Les fichiers du jeu sont seulement lus.
+- Ça ne touche pas à ia-joueur : ton autre IA ne change pas.
+- Rien ne sort de ton PC : aucun accès à Internet, le tableau de bord ne s'ouvre que chez toi.
+
+
+EN CAS DE PROBLÈME
+Lis le message de la fenêtre noire. Le détail est dans journal.txt, dans le dossier ecole-des-ia : envoie-le-moi.

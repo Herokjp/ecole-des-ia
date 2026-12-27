@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistiques · École des IA</title>
+<style>
+/* Couleurs : ciel, papier, bois, laiton. Le thème sombre est la même île, la nuit. */
+:root {
+  --ciel-haut: #8ecad4; --ciel-bas: #e6f1df; --nuage: #edf3ea; --brume: #fbfdfa; --brume2: #d3e2df; --fleur: #fff8e6;
+  --papier: #fff8e6; --papier2: #f5e8c8; --planche: #53351f; --planche-bord: #38220f; --surplanche: #fdf0d3;
+  --encre: #2d1b0f; --encre2: #69503a; --trait: #dfcda6; --bord: #b99a68; --ombre: #c3ab7e;
+  --laiton: #e5a934; --laiton2: #8a5a08; --surlaiton: #2a1804;
+  --bon: #2c672f; --mauvais: #a3262a; --attente: #7c5000; --lien: #0a5a80; --vise: #0b57a4;
+  --serie1: #0a6c96; --serie2: #c0661a; --serie3: #6a4a9e;
+  --n1: #c47a14; --n2: #a35c0c; --n3: #7d410a; --n4: #562808; --n5: #301204; --cerne: #fffbe9;
+  --pre: #cfe09c; --pre2: #c5da8f; --pre3: #d8e5a9; --pre-eteint: #bccfae; --herbe: #9cbd68; --herbe-bord: #6f9346; --sable: #f0ddae; --sentier: #e3c98f; --roche: #a98663; --roche2: #8a6a4c; --roche3: #c4a37d;
+  --pierre: #b9b0a0; --pierre2: #8d8474; --dalle: #ddd5c3; --dalle-eteinte: #a49b8b; --toit: #b4532f; --mur: #fbeed0; --feuille: #5e8a3c;
+  --mer: #6db4c3; --ecume: #c9e8e4; --vague: #a5d5d9; --bancs: #f3f8f1; --bancs2: #c3dcdb; --loin: #b3c7a0; --loin2: #9cb48d; --bois: #93b767; --cime: #4d7d3c; --cime2: #6f9f50; --ble: #ecca68; --ble2: #cd9f3c; --basse: #dbe5a2; --calc: #f1e3bf; --calc2: #cdb283; --mine: #bba48b; --mine2: #8b745e; --pave: #eadcc0; --pave2: #cdb98f; --toit2: #c98a3a; --toit3: #7f8f9c; --laine: #fffdf4; --ombrage: #7d9a72; --noire: #3d5a4a; --noire2: #587a5e; --steppe: #e2cd92; --boue: #b58d5c; --cendre: #b9c4a4;
+  color-scheme: light;
+}
+:root[data-theme="sombre"] {
+  --ciel-haut: #0b1a2b; --ciel-bas: #20424d; --nuage: #13232c; --brume: #3b525f; --brume2: #577280; --fleur: #6f7f58;
+  --papier: #2a2019; --papier2: #392b20; --planche: #4a3020; --planche-bord: #1b110a; --surplanche: #f8e8c6;
+  --encre: #f4e7cc; --encre2: #c9b391; --trait: #4d3c2c; --bord: #6d543c; --ombre: #0d161c;
+  --laiton: #e6b04c; --laiton2: #f0c676; --surlaiton: #2a1804;
+  --bon: #98d487; --mauvais: #ff9f90; --attente: #f0c263; --lien: #8fd0ee; --vise: #9ad2ff;
+  --serie1: #3a9ccb; --serie2: #d08a3c; --serie3: #b49ae8;
+  --n1: #b8701f; --n2: #d08c2c; --n3: #e6ae4c; --n4: #f4ce84; --n5: #fff0cc; --cerne: #14241f;
+  --pre: #2f5447; --pre2: #335a4a; --pre3: #2b4f45; --pre-eteint: #26403d; --herbe: #25443a; --herbe-bord: #3f6d55; --sable: #4c4a37; --sentier: #6a6243; --roche: #4a3a30; --roche2: #382b24; --roche3: #5d4a3c;
+  --pierre: #4b4a50; --pierre2: #35343b; --dalle: #5f5d63; --dalle-eteinte: #3e3d44; --toit: #8c4a30; --mur: #f0c676; --feuille: #3f7053;
+  --mer: #14364a; --ecume: #3c6c7b; --vague: #28566a; --bancs: #2b4d5d; --bancs2: #17313f; --loin: #1f3a3b; --loin2: #2b4c4a; --bois: #23463a; --cime: #3a6b4e; --cime2: #518560; --ble: #5d5230; --ble2: #857341; --basse: #3b5746; --calc: #535040; --calc2: #75694e; --mine: #463b35; --mine2: #66564a; --pave: #4d473a; --pave2: #6a6049; --toit2: #94672f; --toit3: #5b6b78; --laine: #cfd6cf; --ombrage: #1b352f; --noire: #2f5648; --noire2: #457462; --steppe: #57503a; --boue: #3d2e22; --cendre: #37463f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; } i { font-style: normal; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; background: var(--nuage); color: var(--encre); font: 400 1rem/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; } ul, ol { list-style: none; }
+h1, h2, h3, .titre { font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-weight: 700; line-height: 1.15; }
+a { color: var(--lien); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--vise); outline-offset: 2px; border-radius: 3px; }
+.doux { color: var(--encre2); } .petit { font-size: .875rem; } .nb { text-align: right; font-variant-numeric: tabular-nums; }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+button, .bouton { white-space: nowrap; font-family: inherit; font-weight: 600; font-size: .9375rem; line-height: 1.2; color: var(--encre); background: var(--papier); border: 1px solid var(--bord); border-bottom-width: 3px; border-radius: 5px; padding: 8px 14px 7px; cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover:not(:disabled), .bouton:hover { background: var(--papier2); }
+button:active:not(:disabled) { border-bottom-width: 1px; padding-bottom: 9px; }
+button:disabled { opacity: .5; cursor: default; }
+button.fort { background: var(--laiton); color: var(--surlaiton); border-color: var(--laiton2); } button.fort:hover:not(:disabled) { filter: brightness(1.06); background: var(--laiton); }
+button.danger { background: var(--papier); color: var(--mauvais); border-color: var(--mauvais); } button.danger.plein { background: #a3262a; color: #fff; border-color: #6f1518; }
+button.lien { white-space: normal; border: 0; background: none; padding: 4px 0; color: var(--lien); text-decoration: underline; text-underline-offset: 3px; } button.lien:hover:not(:disabled) { background: none; text-decoration-thickness: 2px; } button.lien:active:not(:disabled) { padding: 4px 0; }
+input[type="search"], input[type="text"], select { font: inherit; color: var(--encre); background: var(--papier); border: 1px solid var(--bord); border-radius: 5px; padding: 7px 10px; min-height: 38px; }
+
+/* Le bois : l'enseigne du haut et le titre de chaque panneau */
+.planche { background-color: var(--planche); background-image: linear-gradient(rgba(255, 232, 190, .13), rgba(255, 232, 190, 0) 45%, rgba(0, 0, 0, .16)), repeating-linear-gradient(178.6deg, rgba(0, 0, 0, .1) 0, rgba(0, 0, 0, .1) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 9px); color: var(--surplanche); }
+.enseigne { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px 24px; flex-wrap: wrap; padding: 8px 28px; border-bottom: 3px solid var(--planche-bord); }
+.marque { display: flex; align-items: center; gap: 10px; } .marque svg { width: 38px; height: 34px; } .marque h1 { font-size: 1.5rem; white-space: nowrap; }
+.outils { flex: none; display: flex; gap: 8px; } .enseigne button:not(.fort), .enseigne .bouton { background: rgba(255, 240, 210, .12); color: var(--surplanche); border-color: rgba(255, 236, 200, .45); } .enseigne button:not(.fort):hover:not(:disabled), .enseigne .bouton:hover { background: rgba(255, 240, 210, .26); }
+.enseigne :focus-visible { outline-color: #ffe08a; }
+
+/* Un nom de perso, partout : un clic ouvre sa fiche */
+.panneau { background: var(--papier); border: 1px solid var(--bord); border-radius: 5px; box-shadow: 0 4px 0 var(--ombre); min-width: 0; }
+.panneau > .planche { padding: 9px 18px 10px; border-radius: 4px 4px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; } .panneau > .planche h2 { font-size: 1.3125rem; } .panneau > .planche p { font-size: .875rem; opacity: .9; }
+.dedans { padding: 14px 18px 18px; } .dedans > * + * { margin-top: 12px; }
+.segments { display: inline-flex; flex-wrap: wrap; gap: 6px; } .segments button { border-bottom-width: 1px; padding: 5px 12px; font-weight: 500; } .segments button:active:not(:disabled) { padding: 5px 12px; } .segments button[aria-pressed="true"] { background: var(--planche); color: var(--surplanche); border-color: var(--planche-bord); font-weight: 600; }
+.enseigne .marque { flex: 1; } main { max-width: 1320px; margin: 0 auto; padding: 22px 28px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+#tout { display: contents; } :root { --fort: 75%; } :root[data-theme="sombre"] { --fort: 42%; } select { max-width: 100%; } .barre label { min-width: 0; max-width: 100%; } .barre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; } .barre p { flex: 1 1 300px; }
+.tuiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .tuile { background: var(--papier); border: 1px solid var(--bord); border-radius: 5px; padding: 11px 15px; } .tuile span { display: block; font-size: .875rem; color: var(--encre2); } .tuile b { display: block; font-size: 1.75rem; line-height: 1.2; }
+.deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 26px; align-items: start; }
+.tableau { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: .9375rem; } th { text-align: left; font-weight: 600; font-size: .8125rem; color: var(--encre2); padding: 5px 12px 5px 0; border-bottom: 1px solid var(--bord); vertical-align: bottom; } td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--trait); vertical-align: top; } th.nb, td.nb { text-align: right; white-space: nowrap; } .nb + td:not(.nb), .nb + th:not(.nb) { padding-left: 14px; }
+th button { border: 0; background: none; padding: 0; font-size: inherit; color: inherit; } th button:active:not(:disabled) { padding: 0; } th button:hover:not(:disabled) { background: none; text-decoration: underline; } th[aria-sort] button { color: var(--encre); }
+.barreau { display: flex; align-items: center; gap: 8px; min-width: 150px; } .barreau i { height: 10px; background: var(--serie1); border-radius: 0 4px 4px 0; flex: none; min-width: 1px; } .barreau.b2 i { background: var(--serie2); } .barreau + .barreau { margin-top: 2px; } .barreau span { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .875rem; }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .875rem; } .legende i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--serie1); margin-right: 6px; vertical-align: -1px; } .legende .l2 i { background: var(--serie2); }
+.chaleur td, .chaleur th { padding: 4px 6px; border: 2px solid var(--papier); } .chaleur td.nb { min-width: 62px; border-radius: 6px; } .chaleur th.nb { white-space: nowrap; }
+.bien { color: var(--bon); font-weight: 600; } .mal { color: var(--mauvais); font-weight: 600; }
+#trace { display: block; width: 100%; height: auto; } #trace text { font-size: 13px; fill: var(--encre2); } #trace .num { font-weight: 700; fill: var(--encre); text-anchor: middle; } #trace .grille { stroke: var(--trait); } #trace .bande { fill: var(--papier2); } #trace .bande.paire { fill: transparent; } #trace .bande.vise { fill: var(--laiton); fill-opacity: .4; } #trace .ligne { fill: none; stroke: var(--serie1); stroke-width: 2; stroke-linejoin: round; }
+#bulle { position: fixed; z-index: 30; pointer-events: none; max-width: 300px; background: var(--planche); color: var(--surplanche); padding: 8px 12px; border-radius: 5px; font-size: .875rem; white-space: pre-line; }
+.rond { display: inline-block; min-width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 12px; background: var(--planche); color: var(--surplanche); font-size: .8125rem; font-weight: 700; }
+tr.vise td { background: var(--papier2); } .attente { padding: 40px 18px; text-align: center; font-size: 1.125rem; }
+@media (max-width: 640px) { .tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } main { padding: 16px 12px 40px; } .enseigne { padding: 8px 12px; } }
+</style>
+</head>
+<body>
+<header class="enseigne planche"><div class="marque"><h1>Statistiques</h1></div><div class="outils"><a class="bouton" href="/">Tableau de bord</a><button id="b-theme">Thème : auto</button></div></header>
+<main>
+  <div class="barre"><div class="segments" id="periode" role="group" aria-label="Sur quelle période"><button data-n="1" aria-pressed="true">Dernière journée</button><button data-n="5" aria-pressed="false">5 journées</button><button data-n="10" aria-pressed="false">10 journées</button></div><p class="doux" id="quand">Lecture…</p></div>
+  <section class="panneau" id="vide" hidden><p class="attente">Pas encore de statistiques. Elles arrivent à la fin de la première journée complète.</p></section>
+  <div id="tout" hidden>
+  <section class="tuiles" id="tuiles" aria-label="En bref"></section>
+
+  <section class="panneau"><div class="planche"><h2>La route d'un perso</h2><p>Du niveau 1 à la fin de sa vie</p></div><div class="dedans">
+    <div class="barre"><label>Voir : <select id="qui"></select></label></div>
+    <p id="route-dit"></p><svg id="trace" role="img" aria-label="Son niveau au fil du temps ; le détail est dans le tableau dessous"></svg>
+    <div class="tableau"><table><thead><tr><th>Étape</th><th>Où</th><th class="nb">Niveau</th><th class="nb">Arrivée</th><th class="nb">Temps sur place</th><th class="nb">XP gagnée</th><th class="nb">XP par heure</th><th class="nb">Combats gagnés</th><th>Surtout contre</th></tr></thead><tbody id="route"></tbody></table></div>
+    <p class="doux petit" id="route-fin"></p></div></section>
+
+  <section class="panneau"><div class="planche"><h2>Où XP à quel niveau</h2><p>Là où ils vont, et là où ça rapporte le plus</p></div><div class="dedans">
+    <div class="tableau"><table><thead><tr><th>Niveaux</th><th>Là où ils passent le plus de temps</th><th class="nb">XP par heure</th><th>Là où l'XP monte le plus vite</th><th class="nb">XP par heure</th><th class="nb">Écart</th></tr></thead><tbody id="coins"></tbody></table></div>
+    <p class="doux petit">« Le plus vite » ne compte que les endroits où ils ont passé au moins 2 % de leur temps à ce niveau, trajets et repos compris. Les plus forts vont parfois à un endroit que les autres évitent : c'est une piste, pas une preuve.</p>
+    <div class="barre"><h3>En détail</h3><div class="segments" id="mesure" role="group" aria-label="Ce que montre le tableau"><button data-m="part" aria-pressed="true">Part de l'XP</button><button data-m="vite" aria-pressed="false">XP par heure</button></div></div>
+    <div class="tableau"><table class="chaleur" id="chaleur"></table></div><p class="doux petit" id="chaleur-dit"></p></div></section>
+
+  <section class="panneau"><div class="planche"><h2>Les zones</h2><p>Clique sur un titre de colonne pour trier</p></div><div class="dedans"><div class="tableau"><table id="zones"></table></div><button class="lien" id="zones-plus" hidden></button></div></section>
+  <section class="panneau"><div class="planche"><h2>Les monstres</h2><p>Clique sur un titre de colonne pour trier</p></div><div class="dedans"><div class="barre"><input type="search" id="cherche" placeholder="Chercher un monstre" aria-label="Chercher un monstre"></div><div class="tableau"><table id="monstres"></table></div><button class="lien" id="monstres-plus" hidden></button>
+    <p class="doux petit">Un combat perdu compte pour chaque sorte de monstre qui y était. En groupe, chaque monstre n'est compté qu'une fois.</p></div></section>
+
+  <div class="deux">
+  <section class="panneau"><div class="planche"><h2>Ce que font les meilleurs</h2><p>Les 10 % qui ont le plus d'XP</p></div><div class="dedans"><p class="legende"><span><i></i>Les 10 % meilleurs</span><span class="l2"><i></i>Tous les autres</span></p><p class="doux petit">Part de leur vie passée à chaque endroit, là où la différence est la plus grande.</p><div class="tableau"><table><tbody id="elite"></tbody></table></div></div></section>
+  <section class="panneau"><div class="planche"><h2>Les trajets les plus pris</h2><p>D'un endroit à l'autre</p></div><div class="dedans"><div class="tableau"><table><thead><tr><th>De</th><th>Vers</th><th>Persos qui l'ont fait</th></tr></thead><tbody id="trajets"></tbody></table></div></div></section>
+  <section class="panneau"><div class="planche"><h2>À quelle vitesse ils montent</h2><p>Temps de jeu depuis la naissance</p></div><div class="dedans"><div class="tableau"><table><thead><tr><th>Niveau</th><th>Persos qui y arrivent</th><th class="nb">En moyenne</th><th class="nb">Le plus rapide</th></tr></thead><tbody id="vitesse"></tbody></table></div></div></section>
+  <section class="panneau"><div class="planche"><h2>Seul ou à plusieurs</h2><p>Et d'où vient leur XP</p></div><div class="dedans"><div class="tableau"><table><thead><tr><th>Combat</th><th class="nb">Combats</th><th class="nb">Gagnés</th><th class="nb">XP par combat</th></tr></thead><tbody id="groupe"></tbody></table></div><p id="source"></p></div></section>
+  </div>
+  <section class="panneau"><div class="planche"><h2>Les quêtes</h2><p>Combien les commencent, combien les finissent</p></div><div class="dedans"><p id="quetes-dit"></p><div class="tableau"><table id="quetes"></table></div></div></section>
+  <section class="panneau"><div class="planche"><h2>Classe par classe</h2><p>Clique sur un titre de colonne pour trier</p></div><div class="dedans"><div class="tableau"><table id="classes"></table></div></div></section>
+  </div>
+</main>
+<div id="bulle" hidden></div>
+<script>
+'use strict';
+{
+  const $ = id => document.getElementById(id), nf = new Intl.NumberFormat('fr-FR'), ent = x => nf.format(Math.round(x));
+  const court = x => (x >= 1e9 ? nf.format(Math.round(x / 1e8) / 10) + ' Md' : x >= 1e6 ? nf.format(Math.round(x / 1e5) / 10) + ' M' : x >= 1e4 ? ent(x / 1e3) + ' k' : ent(x));
+  const pct = x => (x > 0 && x < 0.01 ? '< 1 %' : x < 1 && x > 0.99 ? '> 99 %' : ent(100 * x) + ' %'), duree = s => { const m = Math.round(s / 60); return m < 60 ? m + ' min' : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; };
+  const vite = (xp, s) => (s > 0 ? xp / s * 3600 : 0), palier = k => (+k ? `${k * 10} à ${k * 10 + 9}` : '1 à 9');
+  // Tout passe par textContent : rien de ce qui arrive n'est lu comme du HTML.
+  const el = (nom, classe, ...dans) => { const e = document.createElement(nom); if (classe) e.className = classe; e.append(...dans.filter(x => x != null)); return e; };
+  const td = (x, c) => el('td', c, x), nb = x => td(x, 'nb'), ligne = (...l) => el('tr', '', ...l);
+  const barre = (part, texte, c = '') => { const i = el('i'); i.style.width = Math.max(0, Math.min(1, part)) * 110 + 'px'; return el('div', 'barreau ' + c, i, el('span', '', texte)); };
+  const bulle = $('bulle'), montrer = (e, t) => { bulle.textContent = t; bulle.hidden = false; const b = bulle.getBoundingClientRect(); bulle.style.left = Math.max(4, Math.min(innerWidth - b.width - 8, e.clientX + 14)) + 'px'; bulle.style.top = (e.clientY + b.height + 24 > innerHeight ? e.clientY - b.height - 12 : e.clientY + 16) + 'px'; };
+  const dire = (e, t) => { e.onpointermove = x => montrer(x, t); e.onpointerleave = () => { bulle.hidden = true; }; return e; };
+
+  let D = null, jours = 1, mesure = 'part', choisi = 'm0', cle = '';
+  // Un tableau qu'on trie : colonnes [titre, valeur pour trier, cellule, à droite ?]
+  const tris = { quetes: [1, -1], zones: [2, -1], monstres: [1, -1], classes: [1, -1] }, entiers = {};
+  function trier(id, l, colonnes, max) {
+    const [k, sens] = tris[id], v = colonnes[k][1]; l.sort((a, b) => { const x = v(a), y = v(b); return sens * (typeof x === 'string' ? x.localeCompare(y, 'fr') : x - y); });
+    const tete = ligne(...colonnes.map(([titre,,, droite], i) => { const b = el('button', '', titre + (i === k ? (sens < 0 ? ' ▼' : ' ▲') : '')), th = el('th', droite ? 'nb' : '', b); if (i === k) th.setAttribute('aria-sort', sens < 0 ? 'descending' : 'ascending'); b.onclick = () => { tris[id] = [i, i === k ? -sens : typeof v2(colonnes[i], l) === 'string' ? 1 : -1]; dessiner(); }; return th; }));
+    const vus = entiers[id] || !max ? l : l.slice(0, max); $(id).replaceChildren(el('thead', '', tete), el('tbody', '', ...vus.map(x => ligne(...colonnes.map(c => td(c[2](x), c[3] ? 'nb' : ''))))));
+    const plus = $(id + '-plus'); if (plus) { plus.hidden = l.length <= max; plus.textContent = entiers[id] ? 'En montrer moins' : `Tout montrer (${l.length})`; plus.onclick = () => { entiers[id] = !entiers[id]; dessiner(); }; }
+  }
+  const v2 = (c, l) => (l.length ? c[1](l[0]) : 0);
+
+  function routes() { const R = D.routes, l = R.meilleurs.map((f, i) => ['m' + i, `${i + 1}. ${f.nom}, ${f.classe} niveau ${f.niveau} (journée ${f.jour})`, f]); return [['Les plus hauts niveaux de la période', l], ['Le record depuis que l\'école note les routes', R.record ? [['record', `${R.record.nom}, ${R.record.classe} niveau ${R.record.niveau} (journée ${R.record.jour})`, R.record]] : []], ['Le meilleur de chaque classe', R.parClasse.map(f => ['c' + f.classe, `${f.classe} : ${f.nom}, niveau ${f.niveau} (journée ${f.jour})`, f])]]; }
+  function dessinerRoute() {
+    const G = routes(), tous = G.flatMap(g => g[1]); if (!tous.some(x => x[0] === choisi)) choisi = tous[0][0];
+    $('qui').replaceChildren(...G.filter(g => g[1].length).map(([titre, l]) => { const g = el('optgroup', '', ...l.map(([v, t]) => { const o = el('option', '', t); o.value = v; return o; })); g.label = titre; return g; })); $('qui').value = choisi;
+    const f = tous.find(x => x[0] === choisi)[2], fort = f.route.slice().sort((a, b) => b[6] - a[6])[0];
+    $('route-dit').textContent = `${f.nom} (${f.classe}, ${f.voie === 'solitaire' ? 'solitaire' : 'libre de se grouper'}) finit niveau ${f.niveau} après ${duree(f.temps)} de jeu : ${ent(f.xp)} XP, ${ent(f.gagnes)} combats gagnés sur ${ent(f.combats)}, dont ${ent(f.enGroupe)} à plusieurs.` + (fort && fort[6] ? ` Là où il a pris le plus d'XP : ${fort[0]}, du niveau ${fort[4]} au ${fort[5]}.` : '');
+    // la courbe : son niveau au fil du temps, une bande par étape
+    const L = 1240, H = 300, g = 40, b = 30, h = 24, X = t => g + (L - g - 26) * t / Math.max(1, f.temps), max = Math.max(10, Math.ceil(f.niveau / 10) * 10), Y = n => H - b - (H - b - h) * n / max;
+    const s = (nom, a, texte) => { const e = document.createElementNS('http://www.w3.org/2000/svg', nom); for (const k in a) e.setAttribute(k, a[k]); if (texte != null) e.textContent = texte; return e; }, E = [], bandes = [];
+    f.route.forEach((e, i) => { const x = X(e[1]), w = Math.max(1, X(e[2]) - x), r = s('rect', { x, y: h, width: w, height: H - b - h, class: 'bande' + (i % 2 ? ' paire' : '') }); bandes.push(r); E.push(r); if (w > 20) E.push(s('text', { x: x + w / 2, y: 17, class: 'num' }, i + 1)); });
+    for (let n = 0; n <= max; n += max > 60 ? 20 : 10) E.push(s('line', { x1: g, x2: L - 26, y1: Y(n), y2: Y(n), class: 'grille' }), s('text', { x: g - 8, y: Y(n) + 4, 'text-anchor': 'end' }, n));
+    const heures = f.temps / 3600, pas = [1, 2, 4, 6, 12, 24].find(p => heures / p <= 10) || 24; for (let t = 0; t <= heures; t += pas) E.push(s('text', { x: X(t * 3600), y: H - 8, 'text-anchor': t ? 'middle' : 'start' }, t + ' h'));
+    const pts = Object.entries(f.niveaux).map(([n, t]) => [+n, t]).sort((a, b) => a[0] - b[0]); let d = `M${X(0)} ${Y(1)}`; for (const [n, t] of pts) d += `H${X(t).toFixed(1)}V${Y(n).toFixed(1)}`; E.push(s('path', { d: d + `H${X(f.temps)}`, class: 'ligne' }));
+    const lignes = f.route.map((e, i) => { const tr = ligne(td(el('span', 'rond', String(i + 1))), td(e[0]), nb(e[4] === e[5] ? e[4] : `${e[4]} → ${e[5]}`), nb(duree(e[1])), nb(duree(e[3])), nb(ent(e[6])), nb(court(vite(e[6], e[3]))), nb(`${ent(e[8])} / ${ent(e[7])}`), td(e[9].map(([m, n]) => `${m} (${ent(n)})`).join(', ') || '–')); const v = oui => { bandes[i].classList.toggle('vise', oui); tr.classList.toggle('vise', oui); }; tr.onpointerenter = () => v(true); tr.onpointerleave = () => v(false); return tr; });
+    const zone = s('rect', { x: g, y: h, width: L - g - 26, height: H - b - h, fill: 'transparent' }); let vu = -1; const viser = k => { if (vu >= 0) for (const x of [bandes[vu], lignes[vu]]) x.classList.remove('vise'); vu = k; if (k >= 0) for (const x of [bandes[k], lignes[k]]) x.classList.add('vise'); };
+    zone.onpointermove = e => { const r = $('trace').getBoundingClientRect(), t = Math.max(0, ((e.clientX - r.left) * L / r.width - g) / (L - g - 26) * f.temps); let n = 1; for (const p of pts) if (p[1] <= t) n = p[0]; const k = f.route.findIndex(x => t >= x[1] && t <= x[2]); viser(k); montrer(e, `${duree(t)} de jeu, niveau ${n}` + (k >= 0 ? `\n${k + 1}. ${f.route[k][0]}\n${ent(f.route[k][6])} XP sur place` : '\nEn chemin')); }; zone.onpointerleave = () => { viser(-1); bulle.hidden = true; }; E.push(zone);
+    $('trace').setAttribute('viewBox', `0 0 ${L} ${H}`); $('trace').replaceChildren(...E); $('route').replaceChildren(...lignes);
+    const noms = { vita: 'vitalité', sagesse: 'sagesse', force: 'force', intel: 'intelligence', chance: 'chance', agi: 'agilité' }, c = Object.entries(f.carac || {}).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${noms[k] || k} ${v}`).join(', ');
+    $('route-fin').textContent = `${c ? `Points placés : ${c}. ` : ''}${f.tenue.length ? `Équipement à la fin : ${f.tenue.join(', ')}. ` : ''}Les détours de moins de 3 minutes sans combat ne sont pas montrés.`;
+  }
+  function dessinerPaliers() {
+    const K = Object.keys(D.paliers).map(Number).sort((a, b) => a - b), total = K.map(k => Object.values(D.paliers[k]).reduce((s, x) => [s[0] + x[0], s[1] + x[1]], [0, 0])), lignes = [];
+    K.forEach((k, i) => { const l = Object.entries(D.paliers[k]).filter(x => x[1][0] >= total[i][0] * 0.02); if (!l.length) return; const a = l.slice().sort((x, y) => y[1][0] - x[1][0])[0], b = l.slice().sort((x, y) => vite(y[1][1], y[1][0]) - vite(x[1][1], x[1][0]))[0], va = vite(a[1][1], a[1][0]), vb = vite(b[1][1], b[1][0]);
+      lignes.push(ligne(td(palier(k)), td(`${a[0]} (${pct(a[1][0] / total[i][0])} du temps)`), nb(court(va)), td(b[0]), nb(court(vb)), td(a[0] === b[0] ? 'Le bon coin' : va > 0 ? `× ${nf.format(Math.round(vb / va * 10) / 10)}` : '–', 'nb' + (a[0] === b[0] ? ' bien' : '')))); });
+    $('coins').replaceChildren(...lignes);
+    const noms = Object.keys(D.zones).filter(z => K.some((k, i) => (D.paliers[k][z]?.[1] || 0) >= total[i][1] * 0.03 && total[i][1])).sort((a, b) => D.zones[b][2] - D.zones[a][2]).slice(0, 18), val = (k, i, z) => { const x = D.paliers[k][z]; if (!x || (mesure === 'vite' && x[0] < total[i][0] * 0.005)) return null; return mesure === 'part' ? (total[i][1] ? x[1] / total[i][1] : 0) : vite(x[1], x[0]); };
+    const maxi = K.map((k, i) => Math.max(...noms.map(z => val(k, i, z) || 0), 1e-9));
+    $('chaleur').replaceChildren(el('thead', '', ligne(el('th', '', 'Endroit'), ...K.map(k => el('th', 'nb', 'Niv. ' + palier(k))))), el('tbody', '', ...noms.map(z => ligne(td(z), ...K.map((k, i) => { const v = val(k, i, z), c = nb(v == null || !v ? '' : mesure === 'part' ? pct(v) : court(v)); if (v) { c.style.background = `color-mix(in srgb, var(--laiton) calc(var(--fort) * ${(v / maxi[i]).toFixed(2)}), var(--papier))`; const x = D.paliers[k][z]; dire(c, `${z}, niveaux ${palier(k)}\n${pct(x[1] / total[i][1])} de l'XP, ${pct(x[0] / total[i][0])} du temps\n${ent(vite(x[1], x[0]))} XP par heure`); } return c; })))));
+    $('chaleur-dit').textContent = mesure === 'part' ? 'Pour chaque tranche de niveaux, d\'où vient leur XP. Plus la case est colorée, plus ça compte à ce niveau.' : 'XP gagnée par heure de jeu, trajets et repos compris. Plus la case est colorée, plus ça monte vite par rapport aux autres endroits du même niveau.';
+  }
+  function dessiner() {
+    if (!D || !D.jours) return; const n = D.persos, Z = Object.entries(D.zones).map(([nom, x]) => ({ nom, p: x[0], t: x[1], xp: x[2], c: x[3], g: x[4] })), M = Object.entries(D.monstres).map(([nom, x]) => ({ nom, b: x[0], xp: x[1], c: x[2], d: x[3], de: x[4], a: x[5] }));
+    $('quand').textContent = `${D.jours > 1 ? `Journées ${D.de} à ${D.a}` : `Journée ${D.a}`}, vies de ${D.durees.join(' h et ')} h de jeu.` + (D.jours < jours ? ` Seulement ${D.jours} ${D.jours > 1 ? 'journées notées' : 'journée notée'} pour l'instant.` : '');
+    $('tuiles').replaceChildren(...[['Persos', ent(n)], ['Niveau moyen', nf.format(Math.round(D.niveaux / n * 10) / 10)], ['Le plus haut niveau', ent(D.max)], ['XP par perso', court(D.xp / n)], ['XP par heure de jeu', court(vite(D.xp, D.temps))], ['Monstres battus', court(M.reduce((s, m) => s + m.b, 0))], ['Combats gagnés', pct(D.gagnes / Math.max(1, D.combats))], ['Morts par perso', nf.format(Math.round(D.morts / n * 10) / 10)]].map(([t, v]) => el('div', 'tuile', el('span', '', t), el('b', '', v))));
+    dessinerRoute(); dessinerPaliers();
+    const txp = Z.reduce((s, z) => s + z.xp, 0) || 1, mxp = Math.max(...Z.map(z => z.xp), 1);
+    trier('zones', Z, [['Zone', z => z.nom, z => z.nom], ['Persos passés', z => z.p, z => pct(z.p / n), 1], ['XP gagnée', z => z.xp, z => barre(z.xp / mxp, `${court(z.xp)} (${pct(z.xp / txp)})`)], ['Temps par passant', z => z.t / z.p, z => duree(z.t / z.p), 1], ['XP par heure', z => vite(z.xp, z.t), z => court(vite(z.xp, z.t)), 1], ['Combats', z => z.c, z => court(z.c), 1], ['Gagnés', z => (z.c ? z.g / z.c : -1), z => (z.c ? pct(z.g / z.c) : '–'), 1], ['Défaites', z => z.c - z.g, z => ent(z.c - z.g), 1]], 15);
+    const q = $('cherche').value.trim().toLowerCase(), mb = Math.max(...M.map(m => m.b), 1);
+    trier('monstres', M.filter(m => m.nom.toLowerCase().includes(q)), [['Monstre', m => m.nom, m => m.nom], ['Battus', m => m.b, m => barre(m.b / mb, court(m.b))], ['Niveaux', m => m.de, m => (m.de === m.a ? m.de : `${m.de} à ${m.a}`), 1], ['XP rapportée', m => m.xp, m => court(m.xp), 1], ['Combats', m => m.c, m => court(m.c), 1], ['Combats perdus', m => m.d, m => ent(m.d), 1], ['Part perdue', m => (m.c >= 1 ? m.d / m.c : -1), m => (m.c >= 1 ? pct(m.d / m.c) : '–'), 1]], 20);
+    // les meilleurs et les autres
+    const te = Object.values(D.zonesElite).reduce((s, x) => s + x[0], 0) || 1, ta = Z.reduce((s, z) => s + z.t, 0) - te || 1, l = Z.map(z => { const e = D.zonesElite[z.nom]?.[0] || 0; return { nom: z.nom, e: e / te, a: Math.max(0, z.t - e) / ta }; }).sort((x, y) => Math.abs(y.e - y.a) - Math.abs(x.e - x.a)).slice(0, 8), me = Math.max(...l.flatMap(x => [x.e, x.a]), 1e-9);
+    $('elite').replaceChildren(...l.map(x => ligne(td(x.nom), td(el('div', '', barre(x.e / me, pct(x.e)), barre(x.a / me, pct(x.a), 'b2'))))));
+    const T = Object.entries(D.trajets).sort((a, b) => b[1] - a[1]).slice(0, 14); $('trajets').replaceChildren(...T.map(([k, v]) => { const [a, b] = k.split('>'); return ligne(td(a), td(b), td(barre(v / T[0][1], pct(v / n)))); }));
+    $('vitesse').replaceChildren(...Object.entries(D.seuils).map(([s, x]) => ligne(td('Niveau ' + s), td(barre(x[0] / n, pct(x[0] / n))), nb(duree(x[1] / x[0])), nb(duree(x[2])))));
+    $('groupe').replaceChildren(...[['Seul', D.seul], ['À plusieurs', D.groupe]].map(([t, x]) => ligne(td(t), nb(court(x[0])), nb(x[0] ? pct(x[1] / x[0]) : '–'), nb(x[0] ? ent(x[2] / x[0]) : '–'))));
+    $('source').textContent = `${pct(1 - D.xpAutre / Math.max(1, D.xp))} de leur XP vient des combats, ${pct(D.xpAutre / Math.max(1, D.xp))} du reste (surtout les quêtes). L'XP et les combats à plusieurs sont comptés pour chaque équipier.`;
+    const nq = D.persosQuetes || 0; $('quetes').hidden = !nq; $('quetes-dit').textContent = nq ? `${pct(D.avecQuete / nq)} des persos ont commencé au moins une quête.` : 'Les quêtes sont notées depuis la version 5 : elles arrivent à la fin de la prochaine génération.';
+    if (nq) trier('quetes', Object.entries(D.quetes).map(([nom, x]) => ({ nom, a: x[0], f: x[1] })), [['Quête', q => q.nom, q => q.nom], ['L\'ont commencée', q => q.a, q => barre(q.a / nq, pct(q.a / nq))], ['L\'ont finie', q => q.f, q => barre(q.f / nq, pct(q.f / nq))], ['Finie, une fois commencée', q => q.f / Math.max(1, q.a), q => pct(q.f / Math.max(1, q.a)), 1]], 30);
+    trier('classes', D.classes.map(c => ({ ...c, z: Object.entries(c.zones).sort((a, b) => b[1][1] - a[1][1])[0] })), [['Classe', c => c.nom, c => c.nom], ['Niveau moyen', c => c.niveaux / c.n, c => nf.format(Math.round(c.niveaux / c.n * 10) / 10), 1], ['Plus haut', c => c.max, c => ent(c.max), 1], ['Persos', c => c.n, c => ent(c.n), 1], ['XP par heure', c => vite(c.xp, c.temps), c => court(vite(c.xp, c.temps)), 1], ['Combats gagnés', c => c.gagnes / Math.max(1, c.combats), c => pct(c.gagnes / Math.max(1, c.combats)), 1], ['Où elle prend le plus d\'XP', c => (c.z ? c.z[0] : ''), c => (c.z ? `${c.z[0]} (${pct(c.z[1][1] / (Object.values(c.zones).reduce((s, x) => s + x[1], 0) || 1))})` : '–')]]);
+  }
+  async function charger() {
+    try { const r = await fetch('/statistiques?jours=' + jours); if (!r.ok) throw 0; const d = await r.json(), c = jours + ':' + d.a + ':' + d.jours; $('vide').hidden = !!d.jours; $('tout').hidden = !d.jours; if (!d.jours) $('quand').textContent = ''; if (c !== cle) { cle = c; D = d; dessiner(); } }
+    catch { $('quand').textContent = 'L\'école ne répond pas. Elle est peut-être arrêtée.'; cle = ''; }
+  }
+  const groupe = (id, f) => { for (const b of $(id).children) b.onclick = () => { for (const x of $(id).children) x.setAttribute('aria-pressed', x === b); f(b); }; };
+  groupe('periode', b => { jours = +b.dataset.n; charger(); }); groupe('mesure', b => { mesure = b.dataset.m; if (D) dessinerPaliers(); });
+  $('qui').onchange = () => { choisi = $('qui').value; dessinerRoute(); }; $('cherche').oninput = dessiner;
+  const themes = ['auto', 'clair', 'sombre'], nuit = matchMedia('(prefers-color-scheme: dark)'); let t = 'auto'; try { t = localStorage.getItem('theme') || t; } catch { /* navigation privée */ } if (!themes.includes(t)) t = 'auto';
+  const poser = () => { document.documentElement.setAttribute('data-theme', t === 'auto' ? (nuit.matches ? 'sombre' : 'clair') : t); $('b-theme').textContent = 'Thème : ' + t; };
+  $('b-theme').onclick = () => { t = themes[(themes.indexOf(t) + 1) % 3]; try { localStorage.setItem('theme', t); } catch { /* idem */ } poser(); }; nuit.addEventListener('change', poser); poser();
+  charger(); setInterval(charger, 15000);
+}
+</script>
+</body>
+</html>
