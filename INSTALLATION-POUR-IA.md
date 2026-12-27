@@ -14,14 +14,16 @@ Le jeu n'a pas besoin d'être lancé. L'école lit les fichiers du jeu et n'écr
    - `game\scripts\data\maps.zip` (et les autres fichiers de `game\scripts`)
    - `game\game-modules.jar`
    - `sql\20-game.sql`
-   S'ils manquent, l'école ne peut pas démarrer : dis-le à la personne, qui doit demander le jeu à son ami. N'invente rien.
+   Ils sont dans le dossier `installation` de ce dépôt : https://github.com/Herokjp/Herok.project
+   (bouton Code, puis Download ZIP). L'école lit ces fichiers tels quels : pas besoin de lancer `JOUER.bat` avant.
+   Sans eux, l'école ne peut pas démarrer. N'invente rien.
 3. Environ 500 Mo libres sur le disque, et de préférence 8 Go de mémoire ou plus.
 
 ## Installer
-1. Dézippe tout. Ne lance rien depuis l'intérieur du zip.
+1. Dézippe tout. Ne lance rien depuis l'intérieur du zip. Si le dossier s'appelle `ecole-des-ia-main`, renomme-le `ecole-des-ia`.
 2. Mets le dossier `ecole-des-ia` directement dans le dossier du jeu, à côté de `game` et `sql` :
 
-       Dofus-1.41-local\
+       installation\          <- celui de Herok.project (ou Dofus-1.41-local\)
          game\
          sql\
          ecole-des-ia\      <- ici
